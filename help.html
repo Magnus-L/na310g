@@ -41,45 +41,45 @@ do not understand.</p>
 </thead>
 <tbody>
 <tr>
-<td>Fri 23 Oct</td>
+<td>Fri 12 Mar</td>
 <td>09:00–10:00</td>
-<td>N4008 (Nova House)</td>
+<td>N4008</td>
 </tr>
 <tr>
-<td>Mon 26 Oct</td>
+<td>Mon 15 Mar</td>
 <td>15:00–17:00</td>
 <td>N4008</td>
 </tr>
 <tr>
-<td>Tue 27 Oct</td>
+<td>Tue 16 Mar</td>
 <td>09:00–10:00 and 15:00–16:00</td>
 <td>N4008</td>
 </tr>
 <tr>
-<td>Wed 28 Oct</td>
+<td>Wed 17 Mar</td>
 <td>15:00–16:00</td>
 <td>N4008</td>
 </tr>
 <tr>
-<td>Thu 29 Oct</td>
+<td>Thu 18 Mar</td>
 <td>09:00–10:00 and 15:00–16:00</td>
 <td>N4008</td>
 </tr>
 <tr>
-<td>Fri 30 Oct</td>
+<td>Fri 19 Mar</td>
 <td>09:00–11:00 and 13:00–16:00</td>
 <td>N4008</td>
 </tr>
 <tr>
-<td>Mon 2 – Fri 6 Nov</td>
+<td>Mon 22 – Wed 24 Mar</td>
 <td>09:00–10:00 daily</td>
 <td>Zoom (link on Blackboard)</td>
 </tr>
 </tbody>
 </table>
 <p>Rooms can change at short notice; if so, it is announced on
-Blackboard. Lab 3 (Wed 28 Oct, 09:15–15:00, F103) is mostly help in the
-room after a short lab lecture.</p>
+Blackboard. Lab 3 (Wed 17 Mar) is mostly help in the room after a short
+lab lecture.</p>
 <h2 id="from-the-lab-folder-to-your-report">From the lab folder to your
 report</h2>
 <p>You build the report in a copy of your lab folder, with <strong>the
@@ -87,7 +87,7 @@ same structure and the same key steps as the labs</strong>: the same
 do-files, in the same order, edited to fit your own question. You do not
 start from scratch, and you do not add new files next to the lab’s. The
 lab do-files are a model, not the answer: they show <em>how</em>; the <a
-href="instruction_assignment_HT26.pdf">instructions</a> say
+href="instruction_assignment_VT27.pdf">instructions</a> say
 <em>what</em> your report must do, and they ask for more than the lab
 demo did (see step 3).</p>
 <p><strong>1. Copy.</strong> Make a copy of the whole project folder
@@ -129,9 +129,11 @@ outcome and controls (B3), and the sample steps (B5). Screen the data
 more carefully than the lab demo did: for each variable, how many
 firm-years are negative, zero or missing, what you do with them and why
 (instructions, section 5, “About variables in general”), and every step
-from the original file to your final sample (section 9, item 4).</li>
+from the original file to your final sample (section 9, item 4), with
+one row per step in the sample table.</li>
 <li><code>3_descriptives.do</code>: all variables in your final
-analysis, and the table’s title and note.</li>
+analysis, in both tables (B6 and B7), and each table’s title and
+note.</li>
 <li><code>4_regressions.do</code>: your outcome in every regression and
 in the table. Keep one table, the three-column one (pooled OLS, fixed
 effects, random effects); delete the Lab 1 table if it is still
@@ -153,8 +155,15 @@ G in <code>5_tests_iv.do</code>, and the occupation file in
 double-click the copy’s <code>master.do</code>: it sets
 <code>$root</code> to the folder Stata opens in, so if Stata is still
 open from the lab folder, your files write there. <code>master.do</code>
-must run from top to bottom without an error. Its log, with the
-verification line, goes in your appendix.</p>
+must run from top to bottom without an error. It writes
+<code>output/logs/master.log</code>, one log for the whole run: that
+log, with the verification line, goes in your appendix. You do not need
+the separate logs there. The log shows your folder path many times, so
+if the path contains your name, open the finished
+<code>master.log</code> in Stata’s do-file editor, search for your name
+(Ctrl+F, or Cmd+F on a Mac), remove it, save, and then print the log to
+PDF. Do this last, because a new run overwrites the log. Then search the
+finished PDF for your name.</p>
 <h2 id="getting-the-most-out-of-it">Getting the most out of it</h2>
 <ol type="1">
 <li>Run your do-file from the top first. Many problems disappear when
@@ -170,11 +179,10 @@ files?</strong> In a copy of the lab folder, made and cleaned as in <a
 href="#from-the-lab-folder-to-your-report">From the lab folder to your
 report</a> above.</p>
 <p><strong>Professional services is J + K + M. Does the lab’s grouping
-include M (divisions 69–75)?</strong> Yes. The line in
-<code>2_sample_vars.do</code> reads
-<code>inrange(division, 58, 66) | inrange(division, 69, 75)</code>;
-<code>|</code> means “or”, so it covers J and K (58–66) and M (69–75).
-Use it as it is.</p>
+include M (divisions 69–75)?</strong> Yes. <code>2_sample_vars.do</code>
+has two lines for group 2, one for J and K (divisions 58–66) and one for
+M (69–75). The divisions of each group are also listed in the
+instructions, section 5.</p>
 <p><strong>Should I drop the firms outside my industry and geography,
 and when?</strong> Your sample is your industry and your geography.
 Section 4 of the report asks for the selection step by step, from the
@@ -194,41 +202,50 @@ add its denominator (employees) as a control?</strong> Ask yourself
 first: if employees is high in one year by chance or by a recording
 error, what happens to your outcome that year? What relation between the
 two would you then find even if size had no effect at all? And why does
-the brief measure firm size by net sales for this outcome, but by
-employees for the others? If you still add it, show the model with and
-without it.</p>
-<p><strong>How do I get the correlation matrix into Word as a
-table?</strong> The lab’s <code>pwcorr</code> (do-file 3, B7) writes
-only to the log. Add this after B7, with your own variables in place of
-the lab’s:</p>
+the brief measure firm size by net sales for the two outcomes per
+employee, but by employees for the others? If you still add it, show the
+model with and without it.</p>
+<p><strong>How do I get the sample table into Word?</strong> B5 in
+<code>2_sample_vars.do</code> does it and writes
+<code>output/tables/sample_steps.docx</code>. For every step in which
+you drop firm-years, add a <code>count</code> and save it straight
+after, then give the step a row in <code>matrix S</code> and a name in
+<code>matrix rownames</code>. Say you keep one industry, as a new step
+after the counties:</p>
 <div class="sourceCode" id="cb1"><pre
-class="sourceCode stata"><code class="sourceCode stata"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>correlate ln_fin ln_emp ln_cap ai_firm</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">matrix</span> C = <span class="fu">r</span>(C)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>putdocx <span class="kw">clear</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>putdocx <span class="kw">begin</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>putdocx paragraph</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>putdocx <span class="bn">text</span> (<span class="st">&quot;Table 3. Correlations&quot;</span>)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>putdocx <span class="kw">table</span> <span class="fu">corr</span> = <span class="fu">matrix</span>(C), <span class="ot">rownames</span> <span class="ot">colnames</span> nformat(%9.2f)</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>putdocx <span class="kw">save</span> <span class="st">&quot;$root/output/tables/correlations.docx&quot;</span>, <span class="kw">replace</span></span></code></pre></div>
-<p><code>correlate</code> uses the same observations for every variable,
-as your regression does. In Word, replace the variable names with labels
-and add a note below the table.</p>
-<p><strong>My regression table shows the number of observations but not
-the number of firms. Is that a problem?</strong> No. Give the number of
-firms in the note under the table (“N = … firm-years, … firms,
-2018–2024”), as the example report does. If you want a row instead, in
-E5 of <code>4_regressions.do</code>: add <code>e(N_clust)</code> to the
-pooled-OLS <code>collect</code> line and <code>e(N_g)</code> to the FE
-and RE lines; add the line
-<code>collect recode result N_clust = N_g</code>; add
-<code>N_g "Firms"</code> to <code>collect label levels result</code>;
-and write <code>N_g</code> after <code>N</code> in
-<code>collect style cell result[N]</code> and in
-<code>collect layout</code>.</p>
+class="sourceCode stata"><code class="sourceCode stata"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">keep</span> <span class="kw">if</span> industry == 1</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">scalar</span> n1b = <span class="fu">r</span>(<span class="kw">N</span>)</span></code></pre></div>
+<p>In <code>matrix S</code>, add the row <code>n1-n1b, n1b</code>, and
+let the next row start from it: <code>n1b-n2, n2</code>.</p>
+<p><strong>How do I get the correlation table into Word?</strong> B7 in
+<code>3_descriptives.do</code> does it and writes
+<code>output/tables/correlations.docx</code>. To use it for your report,
+change three things in B7: your variables in the <code>pwcorr</code>
+line, the same ones as in your descriptive table; their names in the
+<code>matrix rownames</code> line, in the same order, with one number
+per variable in <code>matrix colnames</code>; and the title in the
+<code>putdocx text</code> line.</p>
+<p><strong>What goes in the note under the correlation table, and why
+are there no stars?</strong> Give the number of firm-years. For each
+pair of variables, <code>pwcorr</code> uses all firm-years where both
+have a value, so a variable with missing values can give different
+numbers of firm-years in different cells. To see them, add
+<code>obs</code> to the <code>pwcorr</code> line: the number appears
+under each correlation. If they differ, say so in the note. The stars
+show only in the log, because the matrix sent to Word holds the
+correlations and nothing else. Your text can say which correlations are
+significant.</p>
+<p><strong>Where does the row <em>Firms</em> in my regression table come
+from?</strong> Standard errors clustered by firm make Stata store the
+number of clusters, which is the number of firms, as
+<code>e(N_clust)</code>. The <code>collect</code> lines in
+<code>4_regressions.do</code> pick it up. If the row is empty for a
+model, that model was run without <code>vce(cluster firmID)</code>.</p>
 </main>
 <footer class="wrap">
   <p>Economics Research and Communication (module of NA310G, Economics, Advanced Course), Magnus Lodefalk's part:
-  applied econometrics in Stata. Örebro University, autumn 2026. Teacher: <a href="https://magnuslodefalk.com">Magnus Lodefalk</a>.</p>
+  applied econometrics in Stata. Örebro University, spring 2027. Teacher: <a href="https://magnuslodefalk.com">Magnus Lodefalk</a>.</p>
   <p>Written in plain text and built with pandoc. Updated 2026-12-30.</p>
 </footer>
 <script>
